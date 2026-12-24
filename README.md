@@ -38,7 +38,11 @@ From the project folder, after adding the raw files:
 The loop is for macOS or Linux; on Windows, run the notebooks one by one in filename order. `build_reports.py` expects DejaVu fonts in `/usr/share/fonts/truetype/dejavu/`; change that path on Windows or macOS.
 
 ## Dashboard
-Screenshots: not yet added. Public link: not deployed.
+
+Live Dashboard: https://zippto-night-owl-analysis-experiment.streamlit.app/
+
+The dashboard provides interactive analysis of night delivery performance,
+unit economics, city-wise metrics and experiment results.
 
 ## Reports
 - [CFO memo](reports/cfo_memo.pdf)
