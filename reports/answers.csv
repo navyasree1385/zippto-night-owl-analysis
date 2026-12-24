@@ -1,0 +1,13 @@
+Q,Metric,Result,Interpretation
+1,"Delivered orders, 16 weeks","316,981",Clean base for all metrics.
+2,Net GMV by city since launch,"1. Bengaluru INR 32,123,772; 2. Mumbai INR 29,164,027; 3. Gurugram INR 17,017,373; 4. Hyderabad INR 16,815,853",Bengaluru and Mumbai are the largest markets.
+3,Night share of orders,16.89%,About one order in six is at night.
+4,"AOV, night / day",INR 475.08 / INR 575.30,Night baskets are smaller.
+5,"On-time, night / day",80.31% / 66.58%,"Not like for like: night promises 15 min, day 10."
+6,"CM per order, night / day",INR -21.52 / INR 97.17,Night loses money on each order.
+7,Most negative night CM city,Hyderabad (INR -52.14),Too few night orders to cover store cost. Gurugram is close behind.
+8,Night repeat rate,"85.72% (7,687 of 8,968)","Share of night customers who came back, over up to 8 weeks."
+9,"Refund rate, night / day",2.72% / 1.81%,Night quality or fulfilment needs attention.
+10,Duplicate rows removed,"3,702",Only visible in full after normalising city and time.
+11,Raw rows in UTC,"102,224",Would distort night metrics if unconverted.
+12,"Night orders per assigned user, free / control",0.7467 / 0.6501; lift 14.85%,Free delivery raises night volume; significance tested in notebook 04.

@@ -1,0 +1,35 @@
+data/raw/
+data/processed/
+__pycache__/
+.ipynb_checkpoints/
+*LOCAL_ONLY*
+
+# Python virtual environments
+.venv/
+.venv_old/
+
+# Python cache
+*.pyc
+
+# Local secrets
+.env
+.streamlit/secrets.toml
+
+# OS files
+.DS_Store
+Thumbs.db
+# Allow only dashboard-required datasets
+!data/raw/
+!data/raw/experiment_assignment.csv
+!data/raw/cost_rider_by_hour.csv
+
+!data/processed/
+!data/processed/orders_clean.csv
+
+# Exclude all datasets except dashboard requirements
+data/raw/*
+!data/raw/experiment_assignment.csv
+!data/raw/cost_rider_by_hour.csv
+
+data/processed/*
+!data/processed/orders_clean.csv
