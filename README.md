@@ -38,7 +38,32 @@ From the project folder, after adding the raw files:
 The loop is for macOS or Linux; on Windows, run the notebooks one by one in filename order. `build_reports.py` uses Matplotlib's bundled DejaVu fonts and supports running as a script or from a notebook.
 
 ## Dashboard
-Screenshots: not yet added. Public link: not deployed.
+
+**Live Dashboard:** https://zippto-night-owl-analysis-experiment.streamlit.app/
+
+The interactive Streamlit dashboard explores Zippto's midnight-to-4 AM delivery performance.
+
+### Dashboard Contents
+- **Executive Summary:** Key performance indicators.
+- **Order Analysis:** Order trends and day vs night comparison.
+- **City-wise Analysis:** Performance across four cities.
+- **Unit Economics:** Revenue, costs and contribution margins.
+- **Customer Analysis:** Repeat orders and refund rates.
+- **Experiment Analysis:** Free vs paid delivery comparison.
+- **Recommendations:** Key findings and business suggestions.
+
+### Interactive Features
+- City and time-based filters.
+- Interactive charts and comparisons.
+- Customer and order trend analysis.
+
+### Screenshots
+<img width="1912" height="851" alt="image" src="https://github.com/user-attachments/assets/d2efdd26-f065-49de-ae4d-3d8e59a76b01" />
+<img width="1917" height="768" alt="image" src="https://github.com/user-attachments/assets/3da8b138-6df6-460c-8031-6dd3cf4217c1" />
+<img width="1911" height="802" alt="image" src="https://github.com/user-attachments/assets/ac27ad11-1feb-496f-9f90-aabf2ef7e98a" />
+<img width="1897" height="815" alt="image" src="https://github.com/user-attachments/assets/093a4ce5-6d3c-4dd1-9eab-554c83e53f3e" />
+<img width="1507" height="732" alt="image" src="https://github.com/user-attachments/assets/116bf09e-d4b1-4386-820f-fa5303b01bf7" />
+
 
 ## Reports
 - [CFO memo](reports/cfo_memo.pdf)
@@ -48,9 +73,11 @@ Screenshots: not yet added. Public link: not deployed.
 - `app` timestamps are IST; `legacy_pos` timestamps are UTC.
 - Modelling assumption: contribution margin follows the cost-sheet formula, which does not include refunds. Refunds still have a financial impact (about INR 12.92 per night order).
 - Refunds take the parent order's time, city and store.
+## AI Judgment Log (M7)
 
-## AI judgment log (for M7)
-- Stage 1: 3,568 non-refund, non-test source rows appeared to be pre-launch night orders when UTC clock times were read as IST; after timezone conversion, zero rows met both conditions. These records did not disappear: adding 5 hours 30 minutes moved their timestamps out of the pre-launch night window. The earlier AI figure of 1,473 counted refund rows, not night orders.
-- Unit economics: cancelled orders excluded; hour bands are our own grouping.
-- Stage 4: the AI first spread night store cost evenly across all night orders; the cost sheet says per store-night. Caught on re-reading the sheet's note and corrected (city and overall totals unchanged).
+- **Stage 1 – Timezone validation:** Initially, 3,568 non-refund, non-test source rows appeared to be pre-launch night orders when UTC timestamps were interpreted as IST. After applying the correct 5-hour-30-minute timezone conversion, none met the pre-launch night-order conditions. The records were not deleted; their timestamps moved outside the defined window. An earlier AI-generated figure of 1,473 incorrectly counted refund rows instead of orders.
+
+- **Unit economics:** Cancelled orders were excluded. Hourly groupings were defined for this analysis.
+
+- **Stage 4 – Store cost allocation:** AI initially distributed night store costs evenly across all night orders. On reviewing the cost sheet again, I found that the cost was specified per store-night. I corrected the allocation accordingly. City-wise and overall totals remained unchanged.
 
