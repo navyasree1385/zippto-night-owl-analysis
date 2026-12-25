@@ -1,35 +1,37 @@
+
+# Raw and processed datasets
 data/raw/
 data/processed/
-__pycache__/
-.ipynb_checkpoints/
-*LOCAL_ONLY*
+
+# Allow only dashboard-required datasets
+!data/raw/
+data/raw/*
+!data/raw/experiment_assignment.csv
+!data/raw/cost_rider_by_hour.csv
+
+!data/processed/
+data/processed/*
+!data/processed/orders_clean.csv
 
 # Python virtual environments
 .venv/
 .venv_old/
+venv/
 
 # Python cache
+__pycache__/
 *.pyc
+.ipynb_checkpoints/
+
+# Local-only files
+*LOCAL_ONLY*
 
 # Local secrets
 .env
+.env.*
+!.env.example
 .streamlit/secrets.toml
 
 # OS files
 .DS_Store
 Thumbs.db
-# Allow only dashboard-required datasets
-!data/raw/
-!data/raw/experiment_assignment.csv
-!data/raw/cost_rider_by_hour.csv
-
-!data/processed/
-!data/processed/orders_clean.csv
-
-# Exclude all datasets except dashboard requirements
-data/raw/*
-!data/raw/experiment_assignment.csv
-!data/raw/cost_rider_by_hour.csv
-
-data/processed/*
-!data/processed/orders_clean.csv
